@@ -98,3 +98,6 @@ The Sigma Canvas vision article retains its publication date and historical
 perspective. Existing captures and public URLs under `/assets/sigma/` are from
 the Tauri implementation. The active titlemark lives at
 `/assets/visual-manager/titlemark.svg`.
+
+Run `pnpm build` followed by `node --test tests/*.test.mjs` to check the
+relocation, sitemap, media paths, and video playback lifecycle.
