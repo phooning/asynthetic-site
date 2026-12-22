@@ -1,0 +1,397 @@
+---
+import { Image, Picture } from "astro:assets";
+import detailExport from "../../assets/sigma/detail-export.jpg";
+import detailGrid from "../../assets/sigma/detail-grid.jpg";
+import detailPlayer from "../../assets/sigma/detail-player.jpg";
+import detailToolbar from "../../assets/sigma/detail-toolbar.jpg";
+import ArrowDown from "../../components/ui/ArrowDown.astro";
+import ContactSignal from "../../components/ui/ContactSignal.astro";
+import ExternalArrow from "../../components/ui/ExternalArrow.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import { projects } from "../../data/projects";
+import { site } from "../../data/site";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const project = projects.visualManager;
+const { demo } = project.media;
+const releasesUrl = `${project.sourceUrl}/releases`;
+const nativeDocs = `${project.sourceUrl}/blob/main/docs/visual-manager`;
+const buildCommands = [
+    `git clone ${project.sourceUrl}.git`,
+    "cd visual-manager",
+    "pnpm install --frozen-lockfile",
+    "pnpm tauri dev",
+].join("\n");
+---
+
+<BaseLayout
+    title={`${project.name} | Asynthetic`}
+    description={project.description}
+    canonicalPath={project.path}
+    image={project.media.socialImage}
+    bodyProduct={project.slug}
+>
+    <main id="main">
+        <section class="product-hero">
+            <div class="container container--wide">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="/">Asynthetic</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">{project.name}</span>
+                </nav>
+
+                <div class="product-hero__intro">
+                    <div class="product-hero__mark">
+                        <img
+                            class="product-hero__wordmark"
+                            src={project.media.titlemark}
+                            alt={project.name}
+                            width="320"
+                            height="56"
+                        />
+                    </div>
+
+                    <h1>{project.headline}</h1>
+                    <p class="product-hero__lede">
+                        {project.description}
+                    </p>
+
+                    <div class="btn-row product-hero__actions">
+                        <a class="btn btn--primary" href="#get">
+                            Build from source
+                            <ArrowDown />
+                        </a>
+                        <a class="btn btn--ghost" href={project.sourceUrl}>
+                            Source on GitHub
+                            <ExternalArrow size={14} />
+                        </a>
+                    </div>
+                </div>
+
+                <div class="product-hero__media" data-reveal>
+                    <figure class="media-frame">
+                        <Picture
+                            src={project.media.hero}
+                            widths={[800, 1200, 1600]}
+                            sizes="(max-width: 84rem) 92vw, 80rem"
+                            formats={["avif", "webp"]}
+                            quality={70}
+                            alt="Film stills, illustration, and photography arranged on a canvas, with a video panel open for scrubbing and looping"
+                            loading="eager"
+                            fetchpriority="high"
+                        />
+                        <figcaption class="media-frame__caption">
+                            <span>Tauri desktop preview</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo-block section">
+            <div class="container container--wide">
+                <SectionHeading
+                    title="Panning an active canvas"
+                    description="Film references, animation stills, and photography share one surface."
+                />
+                <figure class="demo-block__frame media-frame" data-reveal>
+                    <video
+                        data-autoplay-in-view
+                        muted
+                        playsinline
+                        controls
+                        preload="none"
+                        poster={demo.poster}
+                        width={demo.width}
+                        height={demo.height}
+                        aria-label={demo.description}
+                    >
+                        <source src={demo.url} type="video/mp4" />
+                    </video>
+                    <figcaption class="media-frame__caption">
+                        <span>Recorded in the Tauri desktop preview</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="capabilities" class="section">
+            <div class="container container--wide">
+                <SectionHeading
+                    title="Work directly on the canvas."
+                    description="The desktop preview uses React and Tauri for the interface and Rust for local media work."
+                />
+
+                <div>
+                    <article class="capability" data-reveal>
+                        <div class="capability__media">
+                            <figure class="media-frame">
+                                <Image
+                                    src={detailGrid}
+                                    alt="A media tile on the Tauri dot-grid canvas, with the toolbar and item count along the top edge"
+                                />
+                            </figure>
+                        </div>
+                        <div>
+                            <span class="capability__index">
+                                Spatial canvas
+                            </span>
+                            <h3>Drop media into an unbounded workspace</h3>
+                            <p>
+                                Video and images are arranged directly on an
+                                infinite canvas instead of sorted into folders.
+                                Position and grouping become the organizing
+                                structure.
+                            </p>
+                            <ul>
+                                <li>
+                                    Drag, drop, and freely arrange video and
+                                    image clips
+                                </li>
+                                <li>
+                                    Pan and zoom across a non-linear workspace
+                                </li>
+                                <li>
+                                    Item count and canvas state tracked in the
+                                    HUD
+                                </li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="capability capability--reverse" data-reveal>
+                        <div class="capability__media">
+                            <figure class="media-frame">
+                                <Image
+                                    src={detailPlayer}
+                                    alt="A video item open on the canvas showing playback controls, a scrub bar with A and B loop points, and a floating edit toolbar"
+                                />
+                            </figure>
+                        </div>
+                        <div>
+                            <span class="capability__index">
+                                Direct manipulation
+                            </span>
+                            <h3>Frame, crop, and loop in place</h3>
+                            <p>
+                                Media plays and edits where it sits. Each clip
+                                carries its own controls for framing and
+                                playback, so review happens on the canvas, not
+                                in a separate window.
+                            </p>
+                            <ul>
+                                <li>Video scrubbing</li>
+                                <li>
+                                    A/B loop points for reviewing a segment
+                                    repeatedly
+                                </li>
+                                <li>Resize and crop directly on the canvas</li>
+                                <li>Per-item toolbar for quick edits</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="capability" data-reveal>
+                        <div class="capability__media">
+                            <div class="arch-diagram" aria-hidden="true">
+                                <div class="arch-diagram__stack">
+                                    <div class="arch-node">
+                                        React + TypeScript UI
+                                    </div>
+                                    <div class="arch-connector"></div>
+                                    <div class="arch-node">Tauri IPC</div>
+                                    <div class="arch-connector"></div>
+                                    <div class="arch-node arch-node--accent">
+                                        Rust media pipeline
+                                    </div>
+                                    <div class="arch-connector"></div>
+                                    <div class="arch-node">
+                                        Local media / FFmpeg
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="capability__index">
+                                Local performance
+                            </span>
+                            <h3>Rust handles media on your machine</h3>
+                            <p>
+                                Decoding, frame access, and export run through a
+                                Rust backend across Tauri's IPC boundary.
+                            </p>
+                            <ul>
+                                <li>No server or account required</li>
+
+                                <li>FFmpeg on the local PATH powers export</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="capability capability--reverse" data-reveal>
+                        <div class="capability__media">
+                            <figure class="media-frame">
+                                <Image
+                                    src={detailToolbar}
+                                    alt="The Tauri desktop toolbar with Save, Load, and Export actions, an audio track selector, and an item counter"
+                                />
+                            </figure>
+                        </div>
+                        <div>
+                            <span class="capability__index">Workflows</span>
+                            <h3>Save a layout, load it as a template</h3>
+                            <p>
+                                Every item's position, crop, and loop points can
+                                be saved and loaded back, so a workspace becomes
+                                a reusable template for recurring work.
+                            </p>
+                            <ul>
+                                <li>Save / Load canvas state</li>
+                                <li>
+                                    Reusable spatial workspaces for recurring
+                                    tasks
+                                </li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="capability" data-reveal>
+                        <div class="capability__media">
+                            <figure class="media-frame">
+                                <Image
+                                    src={detailExport}
+                                    alt="Video export controls on the canvas showing playback position, A and B loop markers, and a loop toggle"
+                                />
+                            </figure>
+                        </div>
+                        <div>
+                            <span class="capability__index">Export</span>
+                            <h3>Pull work back out as standard files</h3>
+                            <p>
+                                Export is intentionally basic today: enough to
+                                get a clip out of the canvas and into your next
+                                tool.
+                            </p>
+                            <ul>
+                                <li>H.264 export for A/B loop ranges</li>
+                                <li>Screenshot export</li>
+                                <li>Cropped-segment export</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="architecture" class="section">
+            <div class="container container--wide">
+                <SectionHeading
+                    title="Native development on macOS"
+                    description="The experimental Rust and GPUI prototype opens a selected directory on a pannable, zoomable canvas. You can select and move tiles, and preview supported PNG and JPEG images."
+                />
+
+                <div class="roadmap-columns" data-reveal>
+                    <div class="roadmap-col">
+                        <div class="roadmap-col__head">
+                            <h3>Available in the prototype</h3>
+                        </div>
+                        <ul>
+                            <li>Bounded, read-only directory discovery</li>
+                            <li>Movable file tiles and bounded image previews</li>
+                            <li>A workspace that lasts for the current session</li>
+                        </ul>
+                    </div>
+                    <div class="roadmap-col roadmap-col--planned">
+                        <div class="roadmap-col__head">
+                            <h3>On the native roadmap</h3>
+                        </div>
+                        <ul>
+                            <li>Recursive discovery and durable asset identity</li>
+                            <li>Progressive media ingestion for larger collections</li>
+                            <li>Persistent workspaces and native video processing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="btn-row product-docs" data-reveal>
+                    <a class="btn" href={`${nativeDocs}/ARCHITECTURE.md`}>
+                        Architecture
+                        <ExternalArrow size={14} />
+                    </a>
+                    <a class="btn" href={`${nativeDocs}/ROADMAP.md`}>
+                        Native roadmap
+                        <ExternalArrow size={14} />
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="get" class="section section--about">
+            <div class="container container--wide">
+                <div class="about__intro" data-reveal>
+                    <SectionHeading title="Build Visual Manager" />
+                </div>
+
+                <div class="product-build" data-reveal>
+                    <article class="pillar get-option get-option--primary">
+                        <h3>Tauri desktop preview</h3>
+                        <p>Use Node 26, pnpm 10.32.1, the pinned Rust toolchain, and FFmpeg for video tooling.</p>
+                        <pre class="get-option__code"><code>{buildCommands}</code></pre>
+                        <a class="btn btn--primary" href={`${project.sourceUrl}#run-the-desktop-app`}>
+                            Desktop build instructions
+                            <ExternalArrow size={14} />
+                        </a>
+                    </article>
+
+                    <article class="pillar get-option">
+                        <h3>GPUI development build</h3>
+                        <p>Build the separate prototype on macOS with Xcode and Rust 1.100.1.</p>
+                        <a class="btn" href={`${project.sourceUrl}#run-the-native-prototype-on-macos`}>
+                            Native build instructions
+                            <ExternalArrow size={14} />
+                        </a>
+                    </article>
+                </div>
+
+                <div class="btn-row product-docs" data-reveal>
+                    <a class="btn" href={releasesUrl}>
+                        GitHub Releases
+                        <ExternalArrow size={14} />
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section section--contact">
+            <div class="container container--wide">
+                <div class="contact-layout">
+                    <div class="contact-copy">
+                        <SectionHeading
+                            title="Shape what ships next"
+                            description="Visual Manager is open source under Apache 2.0. Tell us where it helps with your media workflow and where it breaks."
+                        />
+                        <div class="btn-row contact__action" data-reveal>
+                            <a
+                                class="btn btn--primary"
+                                href={`mailto:${site.contactEmail}`}
+                            >
+                                {site.contactEmail}
+                            </a>
+                            <a
+                                class="btn"
+                                href={`${project.sourceUrl}/issues`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Open an issue
+                                <ExternalArrow size={14} />
+                            </a>
+                        </div>
+                    </div>
+                    <ContactSignal />
+                </div>
+            </div>
+        </section>
+    </main>
+</BaseLayout>

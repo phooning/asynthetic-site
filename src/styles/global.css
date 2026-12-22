@@ -15,12 +15,12 @@
   --silver: #d5dbe7;
   --muted: #9ba4b6;
 
-  /* Asynthetic's own accent. Products keep theirs (SIGMA = cyan). */
+  /* Asynthetic's own accent. Products keep theirs (Visual Manager uses cyan). */
   --accent: #6867e8;
   --accent-text: #b9b8ff;
   --eyebrow: var(--accent-text);
 
-  /* Text colours for the lit (light slate) state of the SIGMA section. */
+  /* Text colours for the lit (light slate) state of the homepage work section. */
   --lit-ink: #1d2430;
   --lit-body: #4f5969;
   --lit-eyebrow: #444c5a;
@@ -64,11 +64,11 @@
   initial-value: 0;
 }
 
-:root.is-sigma-lit {
+:root.is-work-lit {
   --scene-tone: 1;
 }
 
-[data-product="sigma"] {
+[data-product="visual-manager"] {
   --eyebrow: var(--cyan);
 }
 

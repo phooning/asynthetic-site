@@ -1,4 +1,4 @@
-/* Asynthetic — page-specific layout: homepage + SIGMA product page */
+/* Asynthetic — page-specific layout: homepage + Visual Manager product page */
 
 /* ---------- Homepage hero ---------- */
 
@@ -184,7 +184,7 @@
   }
 }
 
-/* ---------- SIGMA product hero ---------- */
+/* ---------- Visual Manager product hero ---------- */
 
 .product-hero {
   padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2rem, 5vw, 3rem);
@@ -242,7 +242,7 @@
 .product-hero__wordmark {
   height: clamp(2rem, 4.2vw, 3rem);
   width: auto;
-  filter: drop-shadow(0 0.6rem 1.4rem rgba(0, 0, 0, 0.35));
+  color-scheme: dark;
 }
 
 .product-hero h1 {
@@ -262,27 +262,6 @@
   font-size: clamp(1.02rem, 1.5vw, 1.18rem);
   line-height: 1.68;
   text-wrap: pretty;
-}
-
-.release-chip {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem 0.55rem;
-  margin: 0 0 2rem;
-  padding: 0.4rem 0.85rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: rgba(14, 16, 23, 0.6);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-}
-
-.release-chip span:first-child {
-  color: var(--cyan);
 }
 
 .product-hero__actions {
@@ -314,9 +293,9 @@
   position: relative;
 }
 
-/* Get Sigma Canvas: nightly build (recommended) beside the release download */
+/* Product build options */
 
-.get-sigma__grid {
+.product-build {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: clamp(0.75rem, 1.5vw, 1.25rem);
@@ -336,19 +315,6 @@
   box-shadow: 0 0 80px -30px rgba(105, 220, 230, 0.25);
 }
 
-.get-option__head {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.get-option__head .pillar__index {
-  margin: 0;
-}
-
 .get-option h3 {
   font-size: clamp(1.15rem, 2vw, 1.4rem);
 }
@@ -360,34 +326,6 @@
 
 .get-option > .btn {
   margin-top: auto;
-}
-
-.get-option__reqs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem 1.5rem;
-  width: 100%;
-  margin: 0 0 1.25rem;
-}
-
-.get-option__reqs div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.5rem;
-  align-items: baseline;
-}
-
-.get-option__reqs dt {
-  color: var(--white);
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.get-option__reqs dd {
-  margin: 0;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
 }
 
 .get-option__code {
@@ -404,74 +342,17 @@
   line-height: 1.7;
 }
 
-.get-option__comment {
-  color: var(--muted);
-}
-
-.platform-list {
-  display: grid;
-  width: 100%;
-  margin: 0 0 1rem;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--border);
-}
-
-.platform-list li {
-  display: grid;
-  grid-template-columns: 5.5rem 6.5rem minmax(0, 1fr);
-  gap: 0.5rem;
-  align-items: baseline;
-  padding-block: 0.8rem;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.9rem;
-}
-
-.platform-list__os {
-  color: var(--white);
-  font-weight: 600;
-}
-
-.platform-list__arch {
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
-.platform-list__formats {
-  color: var(--cyan);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  white-space: pre-wrap;
-}
-
-.get-option p.get-option__note {
-  margin: 0 0 1.75rem;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+.product-docs {
+  margin-top: 1.5rem;
 }
 
 @media (max-width: 60rem) {
-  .get-sigma__grid {
+  .product-build {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 32rem) {
-  .get-option__reqs {
-    grid-template-columns: 1fr;
-  }
-
-  .platform-list li {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .platform-list__formats {
-    grid-column: 1 / -1;
-  }
-}
-
-/* Studio vs Render Lab section */
+/* Native development and roadmap */
 
 .roadmap-columns {
   display: grid;
