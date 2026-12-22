@@ -1,0 +1,25 @@
+---
+import { projects } from "../../data/projects";
+import { site } from "../../data/site";
+
+const project = projects.visualManager;
+const destination = new URL(project.path, site.url).href;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex" />
+        <link rel="canonical" href={destination} />
+        <meta http-equiv="refresh" content={`0; url=${project.path}`} />
+        <title>{project.name} | Asynthetic</title>
+    </head>
+    <body>
+        <main>
+            <h1>Sigma Canvas is now {project.name}</h1>
+            <p><a href={project.path}>Continue to {project.name}</a></p>
+        </main>
+    </body>
+</html>
