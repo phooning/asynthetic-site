@@ -8,15 +8,11 @@ import { projects } from "../data/projects";
 import { site } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const sigmaHighlights = [
-    "Infinite spatial canvas",
-    "Media as first-class spatial objects",
-    "Frame-accurate video interaction",
-    "Crop, resize, A/B loops",
-    "Saved spatial workflows",
-    "Local-first Rust media pipeline",
-    "Lightweight Tauri desktop shell",
-    "ComfyUI integration (in progress)",
+const project = projects.visualManager;
+const highlights = [
+    "Arrange images and video clips spatially",
+    "Crop, scrub, and loop media in place",
+    "Save and reopen workspace layouts",
 ] as const;
 
 const principles = [
@@ -83,12 +79,12 @@ const principles = [
                     <WorkSignal />
                     <SectionHeading
                         title="Spatial infrastructure for human expression."
-                        description="Sigma Canvas is a high-performance, local-first workspace for creative media. Organize, visualize, and refine high-resolution assets from 4K video to RAW photography, through intuitive manipulation on a spatial canvas."
+                        description={`${project.name} brings local media onto a canvas you can work with directly.`}
                     />
                 </div>
                 <ProjectPanel
-                    project={projects.sigma}
-                    highlights={sigmaHighlights}
+                    project={project}
+                    highlights={highlights}
                 />
             </div>
         </section>

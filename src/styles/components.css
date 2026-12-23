@@ -194,8 +194,9 @@
 }
 
 .project-panel__kicker img {
-  height: 1.35rem;
+  height: 1.65rem;
   width: auto;
+  color-scheme: dark;
 }
 
 .project-panel h3 {

@@ -159,7 +159,7 @@ if (!reducedMotion.matches && finePointer.matches && scene) {
   document.documentElement.addEventListener("mouseleave", resetPointer);
 }
 
-// Give the SIGMA panel and About principles a restrained pointer tilt.
+// Give the product panel and About principles a restrained pointer tilt.
 const tiltCards = document.querySelectorAll<HTMLElement>(".project-panel, .pillar");
 if (!reducedMotion.matches && finePointer.matches && tiltCards.length) {
   tiltCards.forEach((card) => {
@@ -255,7 +255,7 @@ if (sceneTrigger) {
   const root = document.documentElement;
 
   const setProductSceneActive = (active: boolean) => {
-    root.classList.toggle("is-sigma-lit", active);
+    root.classList.toggle("is-work-lit", active);
     sceneTrigger.classList.toggle("is-scene-active", active);
     nav?.classList.toggle("is-product-active", active);
   };

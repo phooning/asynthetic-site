@@ -86,3 +86,18 @@ Ordinary Markdown works throughout.
 Use direct, technically grounded language. Distinguish shipped capabilities
 from work in progress and plans. Preserve the site's restrained visual system;
 new content should not require custom JavaScript or a client framework.
+
+## Visual Manager
+
+The active product page lives at `/products/visual-manager/`. Use
+`projects.visualManager` for its name, route, repository link, and media.
+GitHub Pages serves the static relocation page at `/products/sigma/`, which
+points to the canonical page and stays out of the sitemap.
+
+The Sigma Canvas vision article retains its publication date and historical
+perspective. Existing captures and public URLs under `/assets/sigma/` are from
+the Tauri implementation. The active titlemark lives at
+`/assets/visual-manager/titlemark.svg`.
+
+Run `pnpm build` followed by `node --test tests/*.test.mjs` to check the
+relocation, sitemap, media paths, and video playback lifecycle.

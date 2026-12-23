@@ -9,17 +9,16 @@ interface Props {
 }
 
 const { project, highlights } = Astro.props;
-const productLink = project.links.find((link) => !link.external);
-const sourceLink = project.links.find((link) => link.external);
+const { demo } = project.media;
 ---
 
 <div class="card project-panel" data-reveal data-scene-trigger>
   <div>
     <div class="project-panel__kicker">
-      <img src={project.media.wordmark} alt="SIGMA" />
+      <img src={project.media.titlemark} alt={project.name} width="320" height="56" />
     </div>
     <p class="project-panel__tagline">{project.tagline}</p>
-    <h3>An infinite canvas for organizing, inspecting, and editing media</h3>
+    <h3>{project.headline}</h3>
     <p class="project-panel__desc">{project.description}</p>
 
     <ul class="project-panel__points">
@@ -27,27 +26,14 @@ const sourceLink = project.links.find((link) => link.external);
     </ul>
 
     <div class="btn-row">
-      {
-        productLink && (
-          <a class="btn btn--primary" href={productLink.href}>
-            Explore SIGMA
-            <ArrowRight />
-          </a>
-        )
-      }
-      {
-        sourceLink && (
-          <a
-            class="btn"
-            href={sourceLink.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {sourceLink.label}
-            <ExternalArrow />
-          </a>
-        )
-      }
+      <a class="btn btn--primary" href={project.path}>
+        Explore {project.name}
+        <ArrowRight />
+      </a>
+      <a class="btn" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">
+        GitHub
+        <ExternalArrow />
+      </a>
     </div>
   </div>
 
@@ -58,12 +44,12 @@ const sourceLink = project.links.find((link) => link.external);
       loop
       playsinline
       preload="none"
-      poster="/assets/sigma/sigma-demo-poster.jpg"
-      width="1280"
-      height="832"
-      aria-label="SIGMA's infinite canvas panning across video and image clips arranged spatially"
+      poster={demo.poster}
+      width={demo.width}
+      height={demo.height}
+      aria-label={demo.description}
     >
-      <source src="/assets/sigma/sigma-demo.mp4" type="video/mp4" />
+      <source src={demo.url} type="video/mp4" />
     </video>
   </div>
 </div>

@@ -20,12 +20,14 @@ const emptySectionIndexes = ["blog", "research"]
   .filter((section) => !hasEntries(section))
   .map((section) => `${site}/${section}/`);
 
+const excludedSitemapPages = new Set([...emptySectionIndexes, `${site}/products/sigma/`]);
+
 export default defineConfig({
   site,
   output: "static",
   trailingSlash: "always",
   integrations: [
     mdx(),
-    sitemap({ filter: (page) => !emptySectionIndexes.includes(page) }),
+    sitemap({ filter: (page) => !excludedSitemapPages.has(page) }),
   ],
 });
